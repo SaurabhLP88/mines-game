@@ -3,6 +3,8 @@
 A casino-style **Mines Game** built with React, inspired by real betting platforms.\
 This project demonstrates advanced state management, UI interactions, and game logic.
 
+🔗 Live Demo: [Mines Game](https://saurabhlp88.github.io/mines-game/)
+
 ------------------------------------------------------------------------
 
 ## 🚀 Features
