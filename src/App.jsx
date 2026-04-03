@@ -1,12 +1,19 @@
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { generateMines } from "./utils/gameLogic";
 
 import Controls from "./components/Controls";
 import Board from "./components/Board";
 
+import diamondSound from "./assets/sounds/diamond.mp3";
+import bombSound from "./assets/sounds/bomb.mp3";
+
 import './App.css'
 
 function App() {
+
+  const diamondAudioRef = useRef(null);
+  const bombAudioRef = useRef(null);
+
   const [betAmount, setBetAmount] = useState(0);
   const [mineCount, setMineCount] = useState(3);
   const [mines, setMines] = useState(new Set());
@@ -20,6 +27,11 @@ function App() {
   const [demoStep, setDemoStep] = useState("idle");
   const [showAllTiles, setShowAllTiles] = useState(false);
   const [showInsufficient, setShowInsufficient] = useState(false);
+
+  useEffect(() => {
+    diamondAudioRef.current = new Audio(diamondSound);
+    bombAudioRef.current = new Audio(bombSound);
+  }, []);
 
   const startGame = () => {
     if (betAmount > 0) {
@@ -56,6 +68,10 @@ function App() {
     setRevealed(newRevealed);
 
     if (mines.has(index)) {
+
+      bombAudioRef.current.currentTime = 0;
+      bombAudioRef.current.play();
+
       setGameOver(true);
       setShowAllTiles(true);
 
@@ -65,6 +81,10 @@ function App() {
 
       alert("💣 Game Over!");
     } else {
+
+      diamondAudioRef.current.currentTime = 0;
+      diamondAudioRef.current.play();
+
       const newSafeClicks = safeClicks + 1;
       setSafeClicks(newSafeClicks);
       setDemoStep("playing");
