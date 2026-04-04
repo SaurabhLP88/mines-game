@@ -14,6 +14,7 @@ This project demonstrates advanced state management, UI interactions, and game l
 -   💰 Demo Mode (Play without betting)
 -   📊 Live Profit Calculation
 -   🔁 Cashout System
+-   📱 Responsive Layout for Desktop, Tablet and Mobile Device
 -   🎯 Step-based Amount Input (0 → 10k)
 -   🎚 Range Slider with Popup Controls
 -   ⚡ Quick Amount Buttons (10, 100, 1k, 10k)

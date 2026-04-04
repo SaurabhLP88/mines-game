@@ -303,11 +303,15 @@ code {
 }
 
 .amount-wrapper input {
-  flex: 1;
-  background: transparent;
-  border: none; font-size: 16px; font-weight: 700;
-  color: white;
-  outline: none;
+    flex: 1;
+    background: transparent;
+    border: none;
+    font-size: 16px;
+    font-weight: 700;
+    color: white;
+    outline: none;
+    width: 100%;
+    box-sizing: border-box;
 }
 
 .amount-actions {
@@ -371,4 +375,42 @@ code {
 }
 .range-popup .range-max {
   border-radius: 0 5px 5px 0; margin-left: 10px;
+}
+
+.footer {
+  text-align: center; margin: 20px 0; color: #aaa; font-size: 14px;
+}
+
+/* Responsive adjustments */
+
+@media (max-width: 767.98px) { 
+  .container {
+    flex-direction: column;
+  }
+  .left, .right { width: 100%; }
+  .controls {
+      min-height: auto; border-radius: 20px 20px 0px 0px;
+  }
+  .controls h2 {
+    margin-bottom: 15px; text-align: center;
+  }
+  .board { margin: 2rem 0.5rem; padding: 1rem; }
+}
+
+@media (max-width: 1199.98px) { 
+  #root {
+    width: auto;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 991.98px) { 
+  .controls {
+      min-height: 4.5in;
+  }
+}
+
+@media (min-width: 992px) and (max-width: 1199.98px) { 
+  .controls {
+      min-height: 6in;
+  }
 }

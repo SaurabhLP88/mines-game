@@ -166,6 +166,7 @@ function App() {
             handleTileClick={handleTileClick}
             showAllTiles={showAllTiles}
           />
+          <p className="footer">Made with ❤️ by Saurabh Lakhanpal</p>
         </div>
       </div>
     </>
